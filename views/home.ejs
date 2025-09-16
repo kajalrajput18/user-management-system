@@ -1,0 +1,245 @@
+<html>
+    <head>
+    <title>User Management System</title>
+    <style>/* Modern CSS Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Container for centering content */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header Styles */
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #3498db;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #2980b9;
+    margin: 25px 0 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+    font-size: 1.8rem;
+}
+
+/* Table Styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+th {
+    background-color: #3498db;
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+tr:hover {
+    background-color: #e8f4fc;
+    transition: background-color 0.3s ease;
+}
+
+/* Form Styles */
+form {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+/* Button Styles */
+button {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Delete button specific style */
+form[action="/delete"] button {
+    background: #e74c3c;
+    padding: 8px 15px;
+    font-size: 14px;
+}
+
+form[action="/delete"] button:hover {
+    background: #c0392b;
+}
+
+/* Layout for forms */
+.form-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    table {
+        font-size: 14px;
+    }
+    
+    th, td {
+        padding: 10px;
+    }
+    
+    .form-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Animation for new elements */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+tr {
+    animation: fadeIn 0.5s ease;
+}
+
+/* Custom scrollbar for table */
+.table-container {
+    overflow-x: auto;
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+/* Placeholder color */
+::placeholder {
+    color: #aaa;
+}</style>
+</head>
+<body>
+    <h1>User Management System</h1>
+    <!-- Display Users -->
+    <h2>Current Users</h2>
+    <table border="1">
+        <tr>
+            <th>User Id</th>
+            <th>User Name</th>
+            <th>User Email</th>
+            <th>Age</th>
+            <th>Delete</th>
+        </tr>
+        <% data.forEach(user => { %>
+        <tr>
+            <td><%= user.userUniqueId %></td>
+            <td><%= user.userName %></td>
+            <td><%= user.userEmail %></td>
+            <td><%= user.userAge %></td>
+            <td>
+                <form action="/delete" method="post">
+                    <input type="hidden" name="userUniqueId" value="<%= user.userUniqueId %>">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        <% }) %>
+    </table>
+     <!-- Add User Form -->
+     <h2>Add User</h2>
+     <form action="/" method="post">
+         <input type="text" placeholder="User Unique Id" name="userUniqueId" required>
+         <input type="text" placeholder="User Name" name="userName" required>
+         <input type="email" placeholder="User Email" name="userEmail" required>
+         <input type="text" placeholder="User Age" name="userAge" required>
+         <button type="submit">Submit</button>
+     </form>
+    <!-- Update User Form -->
+    <h2>Update User</h2>
+    <form action="/update" method="post">
+        <input type="text" placeholder="User Unique Id" name="userUniqueId" required>
+        <input type="text" placeholder="User Name" name="userName">
+        <input type="email" placeholder="User Email" name="userEmail">
+        <input type="text" placeholder="User Age" name="userAge">
+        <button type="submit">Update</button>
+    </form>
+</body>
+</html>
